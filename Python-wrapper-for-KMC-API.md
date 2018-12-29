@@ -2,7 +2,8 @@ Python wrapper for C++ KMC API is made to mimic C++ API interface. C++ are pytho
 
 ```py_kmc_api``` module contains following classes:
 * CountVec - it contains one filed (value) which is a list of integers being an output parameter of ```GetCountersForRead``` method of ```CKMCFile``` class.
-* Count - it contains on filed (value) which is a single integer  being an output parameter of ```ReadNextKmer``` and ```CheckKmer``` methods of ```CKMCFile``` class.
+* Count - it contains one filed (value) which is a single integer  being an output parameter of ```ReadNextKmer``` and ```CheckKmer``` methods of ```CKMCFile``` class.
+* LongKmerRepresentation - it contains one field (value) wich is a list of integers being a binary k-mer representation (each integer is, at C++ side 8 byte unsigned), it is used in ```to_long``` method of ```KmerAPI``` class
 * CKMCFileInfo - contains base information of KMC database.
 * CKmerAPI - represents a single k-mer.
 * CKMCFile - represents a KMC database, that may be opened in one of two modes: listing(only part of it is loaded into memory, privides sequential access to the database), random access (whole database is loaded into memory, provides existence query of a specific k-mer).
@@ -25,10 +26,21 @@ CKMCFileInfo class
 
 **Methods**:
 None
+
 CKmerAPI class
 =
-**Fields:**
+**Fields:** 
+None
 **Methods**:
+ * init(length) - constructor, takes one parameter, the length of a k-mer (may be skipped then 1 is taken as a default value)
+ * init(kmer: KmerAPI) - constructor that created new object beased on existing one (copy ctor in C++ nomenclature)
+ * assign(kmer: KmerAPI) - replace kmer with the one passed by parameter (equivalent of C++ copy assignment operator)
+ * __eq__(kmer: KmerAPI) - equality comparison 
+ * __lt__(kmer: KmerAPI) - lower than comparison
+ * get_asci_symbol(pos) - returns symbol at 0-based position
+ * get_num_symbol(pos) - same as get_asci_sybol, but encoded (A->0, C->1, G->2, T->3)
+ * __str__ - converts k-mer to string representation
+ * to_long - 
 
 CKMCFile class
 =
