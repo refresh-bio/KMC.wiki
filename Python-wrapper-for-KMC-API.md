@@ -31,6 +31,7 @@ CKmerAPI class
 =
 **Fields:** 
 None
+
 **Methods**:
  * ```init(length)``` - constructor, takes one parameter, the length of a k-mer (may be skipped then 1 is taken as a default value)
  * ```init(kmer: KmerAPI)``` - constructor that created new object beased on existing one (copy ctor in C++ nomenclature)
@@ -47,5 +48,26 @@ None
 
 CKMCFile class
 =
-**Fields:**
+**Fields:** 
+None
+
 **Methods**:
+ * ```init``` - parameterless constructor
+ * ```OpenForRA(file_name)``` - open database for random access mode, returns True in case of success, False otherwise
+ * ```OpenForListing(file_name)``` - open database for listing mdoe, returs True in case of success, False otherwise
+ * ```ReadNextKmer(kmer: KmerAPI, count: Count)``` - reads next k-mer from the database, both parameters are output parameters, avaiable only in listing mode, returns True if successfully readed next k-mer, False otherwise
+ * ```Close``` - close opened database
+ * ```SetMinCount(x)``` - sets the minimum value of a counter, if k-mer has lower value it is treated as non existing one
+ * ```GetMinCount()``` - returns the value set with ```SetMinCount```
+ * ```SetMaxCount(x)``` - sets the maximal value of a counter, if k-mer has greater value it is treated as non existing one
+ * ```GetMaxCount``` - returns the value set with ```SetMaxCount```
+ * ```GetBothStrands``` - returns True if KMC was run with ```-b``` switch, False otherwise
+ * ```KmerCount``` - returns the number of k-mers in the database (if ```SetMinCount``` or ```SetMaxCount``` overrides values stored in the database, the database is linearly scanned to count this number, otherwise it simply readed from KMC database header)
+ * ```KmerLength``` - returns the length of k-mers stored in the databse
+ * ```RestartListing``` - avaiable in listing mode, sets the internal pointer to first k-mer in the database
+ * ```Eof``` - avaiable in listing mode, returns True is all k-mers have been listed, False otherwise
+ * ```CheckKmer(kmer: KmerAPI, count: Count)``` - avaiable in random acssess mode, check if kmer passed by first argument exists in the database, if no it returns False, if yes it returns True, the number of k-mer occurences in the database is returned by the second parameter
+ * ```IsKmer(kmer: KmerAPI)``` - avaiable in random access mode, returns True if k-mer exists in the database, False otherwise
+ * ```ResetMinMaxCounts``` - restores default values of min and max values of a counter
+ * ```Info``` - returns object of ```CKMCFileInfo```  class containing base kmc database informations
+ * ```GetCountersForRead(read, counters: CountVec )``` - finds all k-mers from read passed as first argument in the database and sets counters of k-mers in the second parameter (if k-mer do not exists in the database its counter is set to 0, also in case when k-mer in a read contains 'N', it means that len(counters.value) always equls len(read) - k + 1
