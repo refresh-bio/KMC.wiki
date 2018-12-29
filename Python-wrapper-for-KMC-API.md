@@ -40,7 +40,10 @@ None
  * get_asci_symbol(pos) - returns symbol at 0-based position
  * get_num_symbol(pos) - same as get_asci_sybol, but encoded (A->0, C->1, G->2, T->3)
  * __str__ - converts k-mer to string representation
- * to_long - 
+ * to_long(result: LongKmerRepresentation ) - converts k-mer to list of integers being its binary representation (each integer is unsigned 8 byte integer at C++ side)
+ * reverse - converts k-mer to its reverse complement
+ * get_signature(sig_len) - get the numeric representation of signature of a k-mer. Signature is internal term and generalization of minimizer used to achieve better performance of KMC, the concept is described in detains in the [paper describing KMC 2](https://academic.oup.com/bioinformatics/article/31/10/1569/177467)
+ * from_string(kmer_str) - converts string k-mer representation to internal KmerAPI representation
 
 CKMCFile class
 =
