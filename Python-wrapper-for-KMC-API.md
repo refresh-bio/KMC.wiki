@@ -70,4 +70,4 @@ None
  * ```IsKmer(kmer: KmerAPI)``` - avaiable in random access mode, returns True if k-mer exists in the database, False otherwise
  * ```ResetMinMaxCounts``` - restores default values of min and max values of a counter
  * ```Info``` - returns object of ```CKMCFileInfo```  class containing base kmc database informations
- * ```GetCountersForRead(read, counters: CountVec )``` - finds all k-mers from read passed as first argument in the database and sets counters of k-mers in the second parameter (if k-mer do not exists in the database its counter is set to 0, also in case when k-mer in a read contains 'N', it means that len(counters.value) always equls len(read) - k + 1
+ * ```GetCountersForRead(read, counters: CountVec )``` - finds all k-mers from read passed as first argument in the database and sets counters of k-mers in the second parameter (if k-mer do not exists in the database its counter is set to 0, also in case when k-mer in a read contains 'N', it means that len(counters.value) always equls len(read) - k + 1)
