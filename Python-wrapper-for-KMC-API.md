@@ -12,5 +12,25 @@ The public interface of this classes is described below.
 ***
 CKMCFileInfo class
 =
+**Fields:**
+ * kmer_length - the length of a k-mer
+ * mode - always 0 (1 for older versions of KMC where quake aware counters were supported) 
+ * counter_size - the numer of bytes used to store each counter in kmc database
+ * lut_prefix_length - internal parameter of kmc database, see more details in [API.pdf](https://github.com/refresh-bio/KMC/blob/master/API.pdf)
+ * signature_len - the length of signature (it is also internal parameter used while database was constructed)
+ * min_count - minimum value of a counter (if some k-mer had lower occurences than this value it is not stored in the database)
+ * max_count - maximal value of a counter (if some k-mer had higher occurences than this value it is not store int the database)
+ * both_strands - True if kmc was run with ```-b``` switch, False otherwise
+ * total_kmers - the total numer of k-mers stored in the database
 
+**Methods**:
+None
+CKmerAPI class
+=
+**Fields:**
+**Methods**:
 
+CKMCFile class
+=
+**Fields:**
+**Methods**:
