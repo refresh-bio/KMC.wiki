@@ -21,7 +21,7 @@ CKMCFileInfo class
  * signature_len - the length of signature (it is also internal parameter used while database was constructed)
  * min_count - minimum value of a counter (if some k-mer had lower occurences than this value it is not stored in the database)
  * max_count - maximal value of a counter (if some k-mer had higher occurences than this value it is not store int the database)
- * both_strands - True if kmc was run with ```-b``` switch, False otherwise
+ * both_strands - True if kmc was run without ```-b``` switch, False otherwise
  * total_kmers - the total numer of k-mers stored in the database
 
 **Methods**:
@@ -61,7 +61,7 @@ None
  * ```GetMinCount()``` - returns the value set with ```SetMinCount```
  * ```SetMaxCount(x)``` - sets the maximal value of a counter, if k-mer has greater value it is treated as non existing one
  * ```GetMaxCount``` - returns the value set with ```SetMaxCount```
- * ```GetBothStrands``` - returns True if KMC was run with ```-b``` switch, False otherwise
+ * ```GetBothStrands``` - returns True if KMC was run without ```-b``` switch, False otherwise
  * ```KmerCount``` - returns the number of k-mers in the database (if ```SetMinCount``` or ```SetMaxCount``` overrides values stored in the database, the database is linearly scanned to count this number, otherwise it simply readed from KMC database header)
  * ```KmerLength``` - returns the length of k-mers stored in the databse
  * ```RestartListing``` - avaiable in listing mode, sets the internal pointer to first k-mer in the database
