@@ -137,3 +137,14 @@ Each parameter may be read using one of the following getters:
  * ```uint32_t GetStrictMemoryNSortingThreadsPerSorters() const noexcept```
  * ```uint32_t GetStrictMemoryNUncompactors() const noexcept```
  * ```uint32_t GetStrictMemoryNMergers() const noexcept```
+
+## ```Stage1Results``` struct
+This structure stores the results of the stage 1 run. It contains the following values:
+```
+ * ```double time``` - time spend by KMC to execute stage 1
+ * ```uint64_t nSeqences``` - total number of input sequences (usually reads)
+ * ```bool wasSmallKOptUsed``` - true if small k optimization was used
+ * ```uint64_t nTotalSuperKmers``` - total number of super-k-mers 
+ * ```uint64_t tmpSize``` - total amount of disk memory used by KMC for intermediate files
+ * ```std::vector<uint64_t> estimatedHistogram``` - estimated histogram, non-empty only if ```EstimateHistogramCfg::ONLY_ESTIMATE``` or ```EstimateHistogramCfg::ESTIMATE_AND_COUNT_KMERS``` flag was used set by ```SetEstimateHistogramCfg``` method. At *i*-th index of this vector the estimated number of k-mers occurring *i* times is stored.
+
