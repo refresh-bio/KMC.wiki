@@ -65,12 +65,12 @@ This is the main class for k-mer counting. It is a default-constructible type. I
 ```RunStage2``` must be called after ```RunStage1```. ```RunStage2``` may be omitted when is not needed (for example if one is interested only in k-mer abundance histogram estimation).
 
 ## ```Stage1Params``` class
-This class allows setting all the parameters needed for the first stage of KMC. All the parameters may be set and read using appropriate setters and getters. There are following setters:
+This class allows setting all the parameters needed for the first stage of KMC. All the parameters may be set and read using appropriate setters and getters. There are the following setters:
  * ```Stage1Params& SetInputFiles(const std::vector<std::string>& inputFiles)``` - sets the list of input files (all must be in the same format, allowed formats are: fasta, fastq, multi-line fasta, bam, kmc)
  * ```Stage1Params& SetTmpPath(const std::string& tmpPath)``` - sets a tmp path for intermediate files (default path is ".")
  * ```Stage1Params& SetKmerLen(uint32_t kmerLen)``` - sets the k-mer length
- * ```Stage1Params& SetNThreads(uint32_t nThreads)``` - sets the number of k-mers
- * ```Stage1Params& SetMaxRamGB(uint32_t maxRamGB)``` - sets the maxiam amount of RAM that KMC is allowed to consume
+ * ```Stage1Params& SetNThreads(uint32_t nThreads)``` - sets the number of threads (default: ```std::thread::hardware_concurrency```)
+ * ```Stage1Params& SetMaxRamGB(uint32_t maxRamGB)``` - sets the maxium amount of RAM that KMC is allowed to consume in GB (default: 12 GB)
  * ```Stage1Params& SetSignatureLen(uint32_t signatureLen)``` - set a signature length (allowed range: [5;11], default: 9)
  * ```Stage1Params& SetHomopolymerCompressed(bool homopolymerCompressed)``` - enable (true)/disable (false) homopolymer compressed k-mers counts (approximate and experimental, default: disabled)
  * ```Stage1Params& SetInputFileType(InputFileType inputFileType)``` - sets the input file type, available values are: ```InputFileType::FASTQ```, ```InputFileType::FASTA```, ```InputFileType::MULTILINE_FASTA```, ```InputFileType::BAM```, ```InputFileType::KMC``` (default: InputFileType::FASTQ)
@@ -108,3 +108,32 @@ Each parameter may be read using one of the following getters:
  * ```ILogger* GetWarningsLogger() const noexcept```
  * ```EstimateHistogramCfg GetEstimateHistogramCfg() const noexcept```
  * ```IProgressObserver* GetProgressObserver() const noexcept```
+
+## ```Stage2Params``` class
+This class allows setting all the parameters needed for the second stage of KMC. All the parameters may be set and read using appropriate setters and getters. There are the following setters:
+ * ```Stage2Params& SetMaxRamGB(uint32_t maxRamGB)``` - sets the maximum amount of RAM that KMC is allowed to consume, in fact, KMC may use more memory if it is needed to process the data, if the limit should be strict use ```SetStrictMemoryMode``` method
+ * ```Stage2Params& SetNThreads(uint32_t nThreads)``` - sets the number of threads (default: ```std::thread::hardware_concurrency```)
+ * ```Stage2Params& SetStrictMemoryMode(bool strictMemoryMode)``` - enable (true)/ disable (false) strict memory mode, if enabled KMC will not consume more RAM than specified with ```SetMaxRamGB``` method, but the computation may take longer (default: disabled)
+ * ```Stage2Params& SetCutoffMin(uint64_t cutoffMin)``` - exclude k-mers occurring less than ```cutoffMin``` times (default: 2)
+ * ```Stage2Params& SetCounterMax(uint64_t counterMax)``` - sets maximal value of a counter (default: 255)
+ * ```Stage2Params& SetCutoffMax(uint64_t cutoffMax)``` - exclude k-mers occurring more of than ```cutoffMax``` times (default: 1e9)	
+ * ```Stage2Params& SetOutputFileName(const std::string& outputFileName)``` - sets the path of the output file
+ * ```Stage2Params& SetOutputFileType(OutputFileType outputFileType)``` - sets the format of the output, available values: ```OutputFileType::KMC``` and ```OutputFileType:KFF``` (default: KMC)
+ * ```Stage2Params& SetWithoutOutput(bool withoutOutput)``` - do not produce (true) output file (default: false)
+ * ```Stage2Params& SetStrictMemoryNSortingThreadsPerSorters(uint32_t strictMemoryNSortingThreadsPerSorters)``` - sets the number of sorters per sorted in strict memory mode (Warning: only for experienced users)
+ * ```Stage2Params& SetStrictMemoryNUncompactors(uint32_t strictMemoryNUncompactors)``` - sets the number of uncompactors in strict memory mode (Warning: only for experienced users)
+ * ```Stage2Params& SetStrictMemoryNMergers(uint32_t strictMemoryNMergers)``` -  - sets the number of mergers in strict memory mode (Warning: only for experienced users)
+
+Each parameter may be read using one of the following getters:
+ * ```uint32_t GetMaxRamGB() const noexcept```
+ * ```uint32_t GetNThreads() const noexcept```
+ * ```bool GetStrictMemoryMode() const noexcept```
+ * ```uint64_t GetCutoffMin() const noexcept```
+ * ```uint64_t GetCounterMax() const noexcept```
+ * ```uint64_t GetCutoffMax() const noexcept```
+ * ```const std::string& GetOutputFileName() const noexcept```
+ * ```OutputFileType GetOutputFileType() const noexcept```
+ * ```bool GetWithoutOutput() const noexcept```
+ * ```uint32_t GetStrictMemoryNSortingThreadsPerSorters() const noexcept```
+ * ```uint32_t GetStrictMemoryNUncompactors() const noexcept```
+ * ```uint32_t GetStrictMemoryNMergers() const noexcept```
