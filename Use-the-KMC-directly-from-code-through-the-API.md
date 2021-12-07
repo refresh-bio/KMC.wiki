@@ -244,5 +244,6 @@ int main()
     }
 }
 ```
-
+# Even more complex example
+An even more complex example of API usage is how KMC itself uses it to in CLI. The code is [here](https://github.com/refresh-bio/KMC/blob/master/kmc_CLI/kmc.cpp).
 
