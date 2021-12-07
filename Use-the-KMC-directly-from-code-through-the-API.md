@@ -69,7 +69,7 @@ KMC::Stage2Params stage2Params;
             SetStrictMemoryMode(true);
 ```
 
-There is a couple of interfaces related to the logging process of KMC. Those are: ```IPercentProgressObserver```, ```IProgressObserver``` and ```ILogger```. 
+There are a couple of interfaces related to the logging process of KMC. Those are: ```IPercentProgressObserver```, ```IProgressObserver``` and ```ILogger```. 
 
 In case of a critical error (for example during input decompression) KMC will throw an ```std::exception```.
 
