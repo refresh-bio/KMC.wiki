@@ -55,8 +55,13 @@ g++ -O3 example.cpp bin/libkmc_core.a -o example -lbz2 -lz -lpthread
 # The philosophy of an API
 As it may be seen from the simple example above the KMC run is divided into stages 1 and 2. Each stage has its own parameters set (wrapped in ```Stage1Params``` and ```Stage2Params``` types) and its own results set (wrapped in ```Stage1Results``` and ```Stage2Results``` types).
 Everything is contained in the ```KMC``` namespace.
-The execution is splitter into two parts to allow the API user to set some of the ```Stage2Params``` parameters based on ```Stage1Results``` results.
+The execution is split into two parts to allow the API user to set some of the ```Stage2Params``` parameters based on ```Stage1Results``` results.
 For example, it is possible to determine the memory limit for the second stage based on the estimated number of unique counted *k*-mers.
+
+There is a couple of interfaces related to the logging process of KMC. Those are: ```IPercentProgressObserver```, ```IProgressObserver``` and ```ILogger```. 
+
+In case of a critical error (for example during input decompression) KMC will throw an ```std::exception```.
+
 # API documentation
 ## ```Runner``` class
 This is the main class for *k*-mer counting. It is a default-constructible type. It defines following methods:
@@ -146,4 +151,20 @@ This structure stores the results of the stage 1 run. It contains the following 
  * ```uint64_t nTotalSuperKmers``` - total number of super-*k*-mers 
  * ```uint64_t tmpSize``` - total amount of disk memory used by KMC for intermediate files
  * ```std::vector<uint64_t> estimatedHistogram``` - estimated histogram, non-empty only if ```EstimateHistogramCfg::ONLY_ESTIMATE``` or ```EstimateHistogramCfg::ESTIMATE_AND_COUNT_KMERS``` flag was used set by ```SetEstimateHistogramCfg``` method. At *i*-th index of this vector the estimated number of *k*-mers occurring *i* times is stored.
+
+## ```Stage2Results``` struct
+This structure stores the results of the stage 2 run. It contains the following values:
+ * ```double time``` - time spend by KMC to execute stage 2
+ * ```double timeStrictMem``` - time sped by KMC processing bins that are too big to fit into memory limit (only if strict memory mode is used)
+ * ```uint64_t tmpSizeStrictMemory``` - disk usage related to the strict memory more
+ * ```uint64_t maxDiskUsage``` - disk usage peak 
+ * ```uint64_t nBelowCutoffMin``` - the total number of *k*-mers below minimal cutoff
+ * ```uint64_t nAboveCutoffMax``` - the total number of *k*-mers above maximal cutoff
+ * ```uint64_t nTotalKmers``` - the total number of *k*-mers 
+ * ```uint64_t nUniqueKmers``` - the total number of unique *k*-mers
+
+## ```IPercentProgressObserver``` interface
+## ```IProgressObserver``` interface
+## ```ILogger``` interface
+
 
