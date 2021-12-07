@@ -140,7 +140,6 @@ Each parameter may be read using one of the following getters:
 
 ## ```Stage1Results``` struct
 This structure stores the results of the stage 1 run. It contains the following values:
-```
  * ```double time``` - time spend by KMC to execute stage 1
  * ```uint64_t nSeqences``` - total number of input sequences (usually reads)
  * ```bool wasSmallKOptUsed``` - true if small k optimization was used
