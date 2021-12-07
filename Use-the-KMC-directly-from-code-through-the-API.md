@@ -1,7 +1,7 @@
 # Introduction
 Besides the possibility to use KMC via a command-line interface (CLI) it is also possible to use it directly from C++ code.
 To use the API one needs to include ```kmc_runner.h``` header file and link the application against ```libkmc_core.a```.
-KMC depends on zlib and bz2, so these libraries must be also used for linking.
+KMC depends on zlib, bz2, and pthreads, so these libraries must be also used for linking.
 
 # Simple setup
 The simplest way to prepare all necessary files is to run:
