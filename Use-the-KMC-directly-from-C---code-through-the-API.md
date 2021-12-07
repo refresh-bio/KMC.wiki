@@ -89,22 +89,22 @@ This class allows setting all the parameters needed for the first stage of KMC. 
 
  * ```Stage1Params& SetProgressObserver(IProgressObserver* progressObserver)``` -  sets the observer of a progress other than percentage, check the ```IProgressObserver``` interface description (default: print progress on ```std::cerr```)
 
-There are following getters:
- * ```const std::vector<std::string>& GetInputFiles() const noexcept``` - 
- * ```const std::string& GetTmpPath() const noexcept``` - 
- * ```uint32_t  GetKmerLen() const noexcept``` - 
- * ```uint32_t GetNThreads() const noexcept``` - 
- * ```uint32_t GetMaxRamGB() const noexcept``` - 
- * ```uint32_t GetSignatureLen() const noexcept``` - 
- * ```bool GetHomopolymerCompressed() const noexcept``` - 
- * ```InputFileType GetInputFileType() const noexcept``` - 
- * ```bool GetCanonicalKmers() const noexcept``` - 
- * ```bool GetRamOnlyMode() const noexcept``` - 
- * ```uint32_t GetNBins() const noexcept``` - 
- * ```uint32_t GetNReaders() const noexcept``` - 
- * ```uint32_t GetNSplitters() const noexcept``` - 
- * ```ILogger* GetVerboseLogger() const noexcept``` - 
- * ```IPercentProgressObserver* GetPercentProgressObserver() const noexcept``` - 
- * ```ILogger* GetWarningsLogger() const noexcept``` - 
- * ```EstimateHistogramCfg GetEstimateHistogramCfg() const noexcept``` - 
- * ```IProgressObserver* GetProgressObserver() const noexcept``` - 
+Each parameter may be read using one of the following getters:
+ * ```const std::vector<std::string>& GetInputFiles() const noexcept```
+ * ```const std::string& GetTmpPath() const noexcept```
+ * ```uint32_t  GetKmerLen() const noexcept```
+ * ```uint32_t GetNThreads() const noexcept```
+ * ```uint32_t GetMaxRamGB() const noexcept```
+ * ```uint32_t GetSignatureLen() const noexcept```
+ * ```bool GetHomopolymerCompressed() const noexcept```
+ * ```InputFileType GetInputFileType() const noexcept```
+ * ```bool GetCanonicalKmers() const noexcept```
+ * ```bool GetRamOnlyMode() const noexcept```
+ * ```uint32_t GetNBins() const noexcept```
+ * ```uint32_t GetNReaders() const noexcept```
+ * ```uint32_t GetNSplitters() const noexcept```
+ * ```ILogger* GetVerboseLogger() const noexcept```
+ * ```IPercentProgressObserver* GetPercentProgressObserver() const noexcept```
+ * ```ILogger* GetWarningsLogger() const noexcept```
+ * ```EstimateHistogramCfg GetEstimateHistogramCfg() const noexcept```
+ * ```IProgressObserver* GetProgressObserver() const noexcept```
