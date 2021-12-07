@@ -164,7 +164,19 @@ This structure stores the results of the stage 2 run. It contains the following 
  * ```uint64_t nUniqueKmers``` - the total number of unique *k*-mers
 
 ## ```IPercentProgressObserver``` interface
+This interface is used to allow KMC to inform the caller of percentage progress made during computations. There are the following methods to override:
+ * ```virtual void SetLabel(const std::string& label)``` - KMC will call this method to set the label of current percentage execution
+ * ```virtual void ProgressChanged(int newValue)``` - KMC will this method to inform that the percent process changed
 ## ```IProgressObserver``` interface
+This interface is used to allow KMC to inform the caller of progress made during computations. There are the following methods to override:
+ * ```virtual void Start(const std::string& name)``` - KMC will call this method to inform that it starts the phase labeled as ```name```
+ * ```virtual void Step()``` - KMC will call this method to inform that some progress was made
+ * ```virtual void End()``` - KMC will call this method to inform that the phase is completed
 ## ```ILogger``` interface
+This interface is used to allow KMC for logging (e.g. warnings, verbose logs). There is the following method to override:
+ * ```virtual void Log(const std::string& msg)``` - KMC will call this method to log a message ```msg```.
+
+In the ```KMC``` namespace there are a couple of classes implementing these interfaces. Their purpose is to define the default behavior of KMC, which is writing to ``std::cerr``` in most cases, or totally ignoring the KMC messages (e.g. verbose). Using these interfaces one can use the KMC from a non-command-line environment, e.g. GUI.
+
 
 
