@@ -10,7 +10,7 @@ git clone https://github.com/refresh-bio/KMC/
 cd KMC
 make bin/libkmc_core.a # -j<n_jobs> recommended for faster compilation
 ```
-As a result, the files needed to use KMC are in following locations:
+As a result, the files needed to use KMC are in the following locations:
  * ```include\kmc_runner.h```
  * ```bin\libkmc_core.a```
 # Simple working example
@@ -101,7 +101,7 @@ This class allows setting all the parameters needed for the first stage of KMC. 
  * ```Stage1Params& SetEstimateHistogramCfg(EstimateHistogramCfg estimateHistogramCfg)``` - sets the estimate *k*-mer abundance histogram configuration, available values are ```EstimateHistogramCfg::DONT_ESTIMATE```, ```EstimateHistogramCfg::ESTIMATE_AND_COUNT_KMERS``` and ```EstimateHistogramCfg::ONLY_ESTIMATE``` (default: ```EstimateHistogramCfg::DONT_ESTIMATE```). The estimation of *k*-mer abundance histogram is performed with our implementation of ```ntCard``` algorithm. Detailed explanation of each setting:
    * For ```EstimateHistogramCfg::DONT_ESTIMATE``` *k*-mer abundance histogram is not being estimated, this is the *normal* mode, because additional histogram estimation may affect performance (although from the preliminary experiments the impact is negligible). 
    * When ```EstimateHistogramCfg::ONLY_ESTIMATE``` only histogram estimation is performed, the second stage will do nothing in such a case, the intermediate files will not be created, it should be used when only histogram estimation is needed.
-   * When ```EstimateHistogramCfg::ESTIMATE_AND_COUNT_KMERS``` is used the histogram is estimated, but also the rest of the computations are done as usual, this may be used to determine some of the stage 2 parameters based on the histogram.
+   * When ```EstimateHistogramCfg::ESTIMATE_AND_COUNT_KMERS``` is used the histogram is estimated, but also the rest of the computations are done, as usual. This may be used to determine some of the stage 2 parameters based on the histogram.
 
  * ```Stage1Params& SetProgressObserver(IProgressObserver* progressObserver)``` -  sets the observer of a progress other than percentage, check the ```IProgressObserver``` interface description (default: print progress on ```std::cerr```)
 
@@ -127,7 +127,7 @@ Each parameter may be read using one of the following getters:
 
 ## ```Stage2Params``` class
 This class allows setting all the parameters needed for the second stage of KMC. All the parameters may be set and read using appropriate setters and getters. There are the following setters:
- * ```Stage2Params& SetMaxRamGB(uint32_t maxRamGB)``` - sets the maximum amount of RAM that KMC is allowed to consume, in fact, KMC may use more memory if it is needed to process the data, if the limit should be strict use ```SetStrictMemoryMode``` method
+ * ```Stage2Params& SetMaxRamGB(uint32_t maxRamGB)``` - sets the maximum amount of RAM that KMC is allowed to consume, in fact, KMC may use more memory if it is needed to process the data if the limit should be strict use ```SetStrictMemoryMode``` method
  * ```Stage2Params& SetNThreads(uint32_t nThreads)``` - sets the number of threads (default: ```std::thread::hardware_concurrency```)
  * ```Stage2Params& SetStrictMemoryMode(bool strictMemoryMode)``` - enable (true)/ disable (false) strict memory mode, if enabled KMC will not consume more RAM than specified with ```SetMaxRamGB``` method, but the computation may take longer (default: disabled)
  * ```Stage2Params& SetCutoffMin(uint64_t cutoffMin)``` - exclude *k*-mers occurring less than ```cutoffMin``` times (default: 2)
@@ -187,10 +187,10 @@ This interface is used to allow KMC to inform the caller of progress made during
 This interface is used to allow KMC for logging (e.g. warnings, verbose logs). There is the following method to override:
  * ```virtual void Log(const std::string& msg)``` - KMC will call this method to log a message ```msg```.
 
-In the ```KMC``` namespace there are a couple of classes implementing these interfaces. Their purpose is to define the default behavior of KMC, which is writing to ``std::cerr``` in most cases, or totally ignoring the KMC messages (e.g. verbose). Using these interfaces one can use the KMC from a non-command-line environment, e.g. GUI.
+In the ```KMC``` namespace there are a couple of classes implementing these interfaces. Their purpose is to define the default behavior of KMC, which is writing to ``std::cerr``` in most cases or ignoring the KMC messages (e.g. verbose). Using these interfaces one can use the KMC from a non-command-line environment, e.g. GUI.
 
 # More complex example
-Below is a code of a more complex example. The idea behind this is that during the first stage *k*-mers abundance histogram is estimated to determine the estimate of the total number of counted *k*-mers, which in turn is used to compute RAM limit for the second stage.
+Below is a code of a more complex example. The idea behind this is that during the first stage *k*-mers abundance histogram is estimated to determine the estimate of the total number of counted *k*-mers, which in turn is used to compute the RAM limit for the second stage.
 ```
 #include "include/kmc_runner.h"
 #include <iostream>
