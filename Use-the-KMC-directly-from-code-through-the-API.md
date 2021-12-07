@@ -58,6 +58,17 @@ Everything is contained in the ```KMC``` namespace.
 The execution is split into two parts to allow the API user to set some of the ```Stage2Params``` parameters based on ```Stage1Results``` results.
 For example, it is possible to determine the memory limit for the second stage based on the estimated number of unique counted *k*-mers.
 
+All the setters in ```Stage1Params``` and ```Stage2Params``` classes returns a reference to itself to allow chaining method calls, like in the example below:
+```
+KMC::Stage2Params stage2Params;
+
+        stage2Params.SetNThreads(8)
+            .SetMaxRamGB(20)
+            .SetCutoffMin(4)
+            .SetOutputFileName("kmers").
+            SetStrictMemoryMode(true);
+```
+
 There is a couple of interfaces related to the logging process of KMC. Those are: ```IPercentProgressObserver```, ```IProgressObserver``` and ```ILogger```. 
 
 In case of a critical error (for example during input decompression) KMC will throw an ```std::exception```.
