@@ -1,3 +1,12 @@
+### Version 2.2
+ * Windows — kmc (main application, generates database of k-mers): [64-bit executable](https://github.com/refresh-bio/KMC/files/8744085/kmer_counter.zip), MD5 sum: `e9e9a25b002f78324a978feba83da001`
+ * Windows — kmc_dump (for listing k-mers from kmc-generated database): [64-bit executable](https://github.com/refresh-bio/KMC/files/8744084/kmc_dump.zip), MD5 sum: `ba8152be9f485648854cb3353886e9a7`
+ * Linux — kmc (main application, generates database of k-mers): [64-bit (GCC compiled) executable](https://github.com/refresh-bio/KMC/files/8744086/kmc.zip), MD5 sum: `3e6868c8b2c5544d3d07dea6100f456c`
+ * Linux — kmc_dump (for listing k-mers from kmc-generated database): [64-bit (GCC compiled) executable](https://github.com/refresh-bio/KMC/files/8744087/kmc_dump.zip), MD5 sum: `25988b522364bab0093f79d0f034f889`
+ * Mac OS — kmc (main application, generates database of k-mers): [64-bit executable](https://github.com/refresh-bio/KMC/files/8744088/kmc.zip), MD5 sum: `b80a4bb96439ad2734810723c0a4a7dd`
+ * Mac OS — kmc_dump (for listing k-mers from kmc-generated database): [64-bit executable](https://github.com/refresh-bio/KMC/files/8744089/kmc_dump.zip), MD5 sum: `524ed7375a4c39f464fb893d48777b61`
+
+
 ### Version 2.1.1
 * Windows — kmc (main application, generates database of k-mers): [64-bit executable](https://github.com/refresh-bio/KMC/files/8743986/kmer_counter.zip), MD5 sum: `27c106b46dd64dc88a7a8ef7b7a644b2`
 * Windows — kmc_dump (for listing k-mers from kmc-generated database): [64-bit executable](https://github.com/refresh-bio/KMC/files/8743985/kmc_dump.zip), MD5 sum: `76e12cd4c5e759117451cd7687494ca3`
