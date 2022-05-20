@@ -1,3 +1,13 @@
+### Version 2.0
+* Windows — kmc (main application, generates database of k-mers): [64-bit executable](https://github.com/refresh-bio/KMC/files/8743896/kmc.zip), MD5 sum: `ff4908187b0b5fe4816619f13fa7f040`
+* Windows — kmc_dump (for listing k-mers from kmc-generated database): [64-bit executable](https://github.com/refresh-bio/KMC/files/8743898/kmc_dump.zip), MD5 sum: `00a0c6b93680c05fb44afca61952c96f`
+* Linux — kmc (main application, generates database of k-mers): [64-bit (GCC compiled) executable](https://github.com/refresh-bio/KMC/files/8743902/kmc.zip), MD5 sum: `98da5b98d078ea5f1c5c27e73107263f`
+* Linux — kmc_dump (for listing k-mers from kmc-generated database): [64-bit (GCC compiled) executable](https://github.com/refresh-bio/KMC/files/8743903/kmc.tar.gz), MD5 sum: `00a0c6b93680c05fb44afca61952c96f`
+* The source codes are written in C++ and can be compiled with GCC for various operating systems. You can download:
+  * [zip](https://github.com/refresh-bio/KMC/files/8743899/kmc_exe.zip) file (MD5 sum: `ff4908187b0b5fe4816619f13fa7f040`) or
+  * [tgz](https://github.com/refresh-bio/KMC/files/8743904/kmc_dump.zip) file (MD5 sum: `3d36398f63277bf1c7c8bd69a026cd40`).
+To compile the source codes you will need the following C++ libraries: OpenMP, Boost::thread, Boost::filesystem.
+
 ### Version 1.0
  * Windows — kmc (main application, generates database of k-mers): [64-bit executable](https://github.com/refresh-bio/KMC/files/8743831/kmc_exe.zip), MD5 sum: `ff4908187b0b5fe4816619f13fa7f040`
  * Windows — kmc_dump (for listing k-mers from kmc-generated database): [64-bit executable](https://github.com/refresh-bio/KMC/files/8743833/kmc_dump.zip), MD5 sum: `669dd432a24dc1fb99d6256940064a00`
