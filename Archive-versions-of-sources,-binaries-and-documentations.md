@@ -1,3 +1,17 @@
+### Version 3.0
+ * Linux — kmc (main application generating database of k-mers and tools): [64-bit executables](https://github.com/refresh-bio/KMC/files/8744156/KMC3.linux.tar.gz)
+ * Windows — kmc (main application generating database of k-mers and tools): [64-bit executables](https://github.com/refresh-bio/KMC/files/8744158/KMC3.windows.tar.gz)
+ * Mac OS — kmc (main application generating database of k-mers and tools): [64-bit executables](https://github.com/refresh-bio/KMC/files/8744157/KMC3.mac.tar.gz)
+
+ * KMC API [description](https://github.com/refresh-bio/KMC/files/8744146/API.pdf) v. 3.0
+ * KMC tools [description](https://github.com/refresh-bio/KMC/files/8744155/kmc_tools.pdf) v. 3.0
+
+The examples showing how KMC tools can be used in existing projects for significant speedup and memory usage reduction are given below. Consult the recent paper (especially supplementary material for details).
+
+ * [DIAMUND](https://github.com/refresh-bio/KMC/files/8744147/DIAMUND_exp.tar.gz)
+ * [NIKS](https://github.com/refresh-bio/KMC/files/8744159/NIKS.tar.gz)
+ * [GenomeTester4](https://github.com/refresh-bio/KMC/files/8744153/GenomeTester4.tar.gz)
+
 ### Version 2.3
  * Windows — kmc (main application, generates database of k-mers): [64-bit executable](https://github.com/refresh-bio/KMC/files/8744121/kmer_counter.zip), MD5 sum: `d44d5aba053a8596a0faf8d80a1d03b4`
  * Windows — kmc_tools (for operations on sets of k-mers): [64-bit executable](https://github.com/refresh-bio/KMC/files/8744120/kmc_tools.zip), MD5 sum: `87e5cacfca3dc7294d57abdc58a53c13`
